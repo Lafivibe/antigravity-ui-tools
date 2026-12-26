@@ -15,6 +15,11 @@
 ## 预览
 
 <p align="center">
+  <img src="./docs/assets/ui-overview.png" width="100%" alt="Antigravity UI Tools 整体使用界面预览：Crystal 浅色主题、输入框顶部 10 角色舞台、侧栏冰晶 Ultra 徽章、顶栏桌宠开关与全桌面悬浮桌宠" /><br />
+  <sub>整体界面预览：Crystal 浅色主题、输入框顶部 10 角色舞台、侧栏冰晶 Ultra 徽章、顶栏桌宠开关与右下角全桌面悬浮桌宠</sub>
+</p>
+
+<p align="center">
   <img src="./plugins/gemini-catgirl-pet/assets/qa/ui_qa_character_switch_grid.png" width="100%" alt="AI 角色立绘切换与迷你图标预览" />
 </p>
 
