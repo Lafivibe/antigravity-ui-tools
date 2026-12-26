@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- Clean transparent monogram: minimalist cat ears cradling a 4-point Gemini star -->
+  <g transform="translate(0, 2)">
+    <!-- Left cat ear -->
+    <path d="M24 54 L30 22 C31 18 36 17 39 20 L54 36" fill="#6B5CE7" fill-opacity="0.16" stroke="#6B5CE7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 44 L36 30 L46 40" fill="#6B5CE7" fill-opacity="0.34"/>
+    <!-- Right cat ear -->
+    <path d="M104 54 L98 22 C97 18 92 17 89 20 L74 36" fill="#6B5CE7" fill-opacity="0.16" stroke="#6B5CE7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M95 44 L92 30 L82 40" fill="#6B5CE7" fill-opacity="0.34"/>
+    <!-- 4-point Gemini star body -->
+    <path d="M64 26 C67 54 74 61 102 64 C74 67 67 74 64 102 C61 74 54 67 26 64 C54 61 61 54 64 26 Z" fill="#6B5CE7"/>
+    <!-- Inner subtle sparkle highlight -->
+    <path d="M64 46 C65.8 57.2 70.8 62.2 82 64 C70.8 65.8 65.8 70.8 64 82 C62.2 70.8 57.2 65.8 46 64 C57.2 62.2 62.2 57.2 64 46 Z" fill="#FAF9F6" fill-opacity="0.92"/>
+  </g>
+</svg>

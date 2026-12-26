@@ -1,0 +1,107 @@
+{
+  "version": 6,
+  "cols": 8,
+  "rows": 11,
+  "cellW": 130,
+  "cellH": 160,
+  "rowCounts": [
+    6,
+    8,
+    8,
+    4,
+    5,
+    8,
+    6,
+    6,
+    6,
+    8,
+    8
+  ],
+  "drawW": 64,
+  "drawH": 79,
+  "footY": 81,
+  "order": [
+    "grok",
+    "kimi",
+    "qwen",
+    "gpt",
+    "claude",
+    "cat",
+    "clawd",
+    "glm",
+    "hunyuan",
+    "minimax"
+  ],
+  "actors": {
+    "grok": {
+      "id": "grok-q",
+      "label": "Grok 金发娘",
+      "file": "grok-q.webp",
+      "mime": "image/webp",
+      "bytes": 559432
+    },
+    "kimi": {
+      "id": "kimi-q",
+      "label": "Kimi 月娘",
+      "file": "kimi-q.webp",
+      "mime": "image/webp",
+      "bytes": 491966
+    },
+    "qwen": {
+      "id": "qwen-q",
+      "label": "Qwen 千问娘",
+      "file": "qwen-q.webp",
+      "mime": "image/webp",
+      "bytes": 486580
+    },
+    "gpt": {
+      "id": "xuelong-dragon",
+      "label": "GPT 白龙娘",
+      "file": "gpt-xuelong.webp",
+      "mime": "image/webp",
+      "bytes": 505564
+    },
+    "claude": {
+      "id": "claude-q",
+      "label": "Claude 橙娘",
+      "file": "claude-orange.webp",
+      "mime": "image/webp",
+      "bytes": 481044
+    },
+    "cat": {
+      "id": "gemini",
+      "label": "Gemini 猫娘",
+      "file": "gemini-neko.webp",
+      "mime": "image/webp",
+      "bytes": 517212
+    },
+    "clawd": {
+      "id": "deepseek-whale-chan",
+      "label": "DeepSeek 鲸鱼娘",
+      "file": "deepseek-whale-chan.webp",
+      "mime": "image/webp",
+      "bytes": 488224
+    },
+    "glm": {
+      "id": "glm-q",
+      "label": "GLM 狐娘",
+      "file": "glm-q.webp",
+      "mime": "image/webp",
+      "bytes": 449976
+    },
+    "hunyuan": {
+      "id": "hunyuan-q",
+      "label": "混元娘",
+      "file": "hunyuan-q.webp",
+      "mime": "image/webp",
+      "bytes": 449892
+    },
+    "minimax": {
+      "id": "minimax-q",
+      "label": "MiniMax 海螺娘",
+      "file": "minimax-q.webp",
+      "mime": "image/webp",
+      "bytes": 430880
+    }
+  }
+}

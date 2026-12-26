@@ -1,0 +1,13 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "env": {
+    "NODE_USE_ENV_PROXY": "0"
+  },
+  "restart_policy": "always",
+  "display_name": "Gemini 猫娘内置桌宠",
+  "description": "将 4K 高清 Gemini 猫娘以 Codex 官方极简体验直接内置到 Antigravity Desktop 窗口内。",
+  "has_web_ui": false
+}

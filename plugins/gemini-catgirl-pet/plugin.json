@@ -1,0 +1,12 @@
+{
+  "name": "gemini-catgirl-pet",
+  "displayName": "Gemini 猫娘桌宠",
+  "version": "3.0.0",
+  "description": "1:1 对齐 Codex 官方体验的 4K 高清 2 头身 Q 版 Gemini 猫娘桌宠：全桌面自由悬浮拖动、零任务栏/Dock/托盘图标、Antigravity 顶栏内置一键开关、点击直达对应对话与毛玻璃消息气泡。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "检查 Gemini 猫娘桌宠运行与顶栏按钮状态",
+    "发送一条 Gemini 猫娘测试通知气泡",
+    "查看 Gemini 猫娘快捷键与交互说明"
+  ]
+}

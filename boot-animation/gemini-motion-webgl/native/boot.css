@@ -1,0 +1,10 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+body { user-select: none; }
+#scene { position: absolute; inset: 0; background: #000; opacity: 1; transition: opacity 180ms ease; }
+#scene.revealing { opacity: 0; pointer-events: none; }
+img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+#poster, #waiting { opacity: 0; }
+#intro { opacity: 0; }
+#waiting.visible { opacity: 1; transition: opacity 120ms linear; }
+#skip { position: absolute; right: 20px; bottom: 18px; padding: 8px 13px; border: 1px solid #8b87a6; border-radius: 5px; color: #f5f3ff; background: #191724; font: 13px "Segoe UI", sans-serif; cursor: pointer; }
+#skip:hover, #skip:focus-visible { background: #302b45; outline: 2px solid #bcb4e4; }

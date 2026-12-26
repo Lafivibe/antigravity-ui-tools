@@ -1,0 +1,44 @@
+# Dependencies & build caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.DS_Store
+Thumbs.db
+
+# Runtime / logs / PID / local caches / archives
+*.log
+*.pid
+*.jsonl
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.asar
+*.orig
+*.bak
+*.bak-*
+*.tmp
+*.exe
+*.zip
+.bundle-cache.json
+.patched-shortcuts.json
+.relaunch-prompt-state.json
+repo-meta.json
+
+# Personal account, quota, drafts, and client storage (NEVER commit)
+account-timeline.json
+quota-*.json
+composer-drafts.json
+app_storage.json
+.env
+.env.*
+
+# Large upstream / rendered video media (fetched from upstream Releases or rendered locally)
+*.mp4
+*.webm
+*.wav
+intro-last.png
+intro_sword-last.png
+intro-last.skip

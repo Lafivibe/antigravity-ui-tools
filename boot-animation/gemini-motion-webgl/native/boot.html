@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' file:; media-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="boot.css">
+  <title>Antigravity</title>
+</head>
+<body>
+  <main id="scene" aria-label="Antigravity 正在启动">
+    <img id="poster" src="../Gemini-Preview.jpg" alt="">
+    <video id="intro" muted playsinline preload="auto" src="../Gemini-Startup.mp4"></video>
+    <video id="waiting" muted playsinline preload="none" src="../Gemini-Wait.mp4" loop></video>
+    <button id="skip" type="button" hidden>直接进入</button>
+  </main>
+  <script src="boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "closeAction" : "tray",
+  "contrastMode" : "off",
+  "introSpeed" : 1.5,
+  "introVolume" : 0,
+  "loopBackground" : true,
+  "playIntro" : true,
+  "residualAlpha" : 0.1,
+  "staticBackground" : false,
+  "trayTipShown" : false,
+  "apps" : {
+    "claude" : {
+      "enabled" : true,
+      "fadeDurationSeconds" : 1.2,
+      "fadeStartSeconds" : 10.767,
+      "showSubtitles" : true,
+      "subtitleFadeSeconds" : 0.5,
+      "subtitleWidthRatio" : 0.6,
+      "subtitles" : [
+        { "start" : 4.087, "end" : 7.189, "text" : "Under the moonlight... the blade awakens." },
+        { "start" : 8.281, "end" : 11.3, "text" : "I am Claude. Ask me anything." }
+      ]
+    },
+    "gpt" : {
+      "enabled" : true,
+      "fadeDurationSeconds" : 1.2,
+      "fadeStartSeconds" : 11.4,
+      "showSubtitles" : true,
+      "subtitleFadeSeconds" : 0.5,
+      "subtitleWidthRatio" : 0.6,
+      "subtitles" : [
+        { "start" : 3.2, "end" : 7.2, "text" : "Every answer... is already in my hand." },
+        { "start" : 8.65, "end" : 11.6, "text" : "All I lack... is your question." }
+      ],
+      "animation" : "tarot",
+      "loopAnimation" : "tarot",
+      "swordFadeDurationSeconds" : 0.95,
+      "swordFadeStartSeconds" : 9.4,
+      "swordSubtitles" : [
+        { "start" : 5.1, "end" : 6.6, "text" : "The storm has passed..." },
+        { "start" : 7, "end" : 8.3, "text" : "Now, I\u0027m listening." }
+      ]
+    },
+    "antigravity" : {
+      "enabled" : true,
+      "fadeDurationSeconds" : 1.2,
+      "fadeStartSeconds" : 12.93,
+      "showSubtitles" : false,
+      "subtitleFadeSeconds" : 0.5,
+      "subtitleWidthRatio" : 0.6,
+      "subtitles" : [
+        { "start" : 2.68, "end" : 6.86, "text" : "Where twin stars align, my blades carve a new horizon." },
+        { "start" : 8, "end" : 10.2, "text" : "Ready to rewrite the universe?" }
+      ]
+    },
+    "deepseek" : {
+      "enabled" : true,
+      "fadeDurationSeconds" : 1.2,
+      "fadeStartSeconds" : 11.7,
+      "showSubtitles" : true,
+      "subtitleFadeSeconds" : 0.5,
+      "subtitleWidthRatio" : 0.6,
+      "subtitles" : [
+        { "start" : 0, "end" : 3.833, "text" : "Where the moonlight falls, the deep answers." },
+        { "start" : 4.334, "end" : 6.8, "text" : "Name your target, I never miss!" }
+      ]
+    }
+  }
+}

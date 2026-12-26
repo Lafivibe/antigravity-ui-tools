@@ -1,0 +1,29 @@
+Antigravity UI Tools — Attribution & Licensing Notice
+=====================================================
+
+1. Upstream Open-Source Projects
+   - RMvdesi/obsidian-prism (https://github.com/RMvdesi/obsidian-prism)
+     License: GNU GPL-3.0 (see plugins/obsidian-prism/LICENSE & NOTICE).
+     Local modifications in plugins/obsidian-prism/ are released under GNU GPL-3.0
+     with zero additional restrictions.
+   - wynneceles/ai-boot-animations (https://github.com/wynneceles/ai-boot-animations)
+     Code License: GNU GPL-3.0 (see boot-animation/ai-boot-animations/LICENSE).
+     Local modifications (2026-12-25: introSpeed 1.5x and foreground Esc skip) are
+     documented at the top of boot-animation/ai-boot-animations/src/AIBootAnimations.cs
+     and released under GNU GPL-3.0 with zero additional restrictions.
+     Media License: Upstream video assets are CC BY-NC-ND 4.0 and are NOT included
+     in this repository; install.ps1 downloads unmodified upstream Releases directly.
+   - WhiteBr1ck/agy-powertools (https://github.com/WhiteBr1ck/agy-powertools)
+     Upstream plugin is installed separately; presets/agy-powertools/ contains only
+     user CSS overrides and sanitized settings presets.
+
+2. Separable Visual Assets (Non-Code Data)
+   - Custom AI gijinka chibi sprites in:
+       * plugins/gemini-catgirl-pet/assets/sprites/
+       * plugins/gemini-catgirl-pet/assets/sprites_hd/
+       * plugins/obsidian-prism/assets/custom-mascots/
+       * plugins/obsidian-prism/assets/effort-runners/
+     are independent, user-replaceable artwork data files (not compiled or linked
+     into GPL-3.0 program code; plugins can substitute any user-supplied sprites).
+     These fan-art assets are provided for non-commercial personal desktop display
+     only and remain subject to their respective character creators' terms.

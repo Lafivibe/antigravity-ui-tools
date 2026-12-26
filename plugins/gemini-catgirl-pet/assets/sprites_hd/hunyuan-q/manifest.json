@@ -1,0 +1,106 @@
+{
+  "character": "混元娘 (Winter Q-HD)",
+  "cell_width": 384,
+  "cell_height": 416,
+  "foot_baseline_y": 398,
+  "states": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 6,
+      "fps": 4.5,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "walk_right": {
+      "file": "walk_right.png",
+      "frames": 6,
+      "fps": 9.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "walk_left": {
+      "file": "walk_left.png",
+      "frames": 6,
+      "fps": 9.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "working": {
+      "file": "working.png",
+      "frames": 6,
+      "fps": 6.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "review": {
+      "file": "review.png",
+      "frames": 6,
+      "fps": 5.5,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "waiting": {
+      "file": "waiting.png",
+      "frames": 6,
+      "fps": 6.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "celebrate": {
+      "file": "celebrate.png",
+      "frames": 6,
+      "fps": 8.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "error": {
+      "file": "error.png",
+      "frames": 6,
+      "fps": 7.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.9567307692307693
+    },
+    "drag_dangle": {
+      "file": "drag_dangle.png",
+      "frames": 4,
+      "fps": 7.0,
+      "loop": true,
+      "pivot_x": 0.5,
+      "pivot_y": 0.16
+    }
+  },
+  "hit_zones": {
+    "head": [
+      0.16,
+      0.04,
+      0.84,
+      0.34
+    ],
+    "face": [
+      0.3,
+      0.25,
+      0.7,
+      0.45
+    ],
+    "tail": [
+      0.04,
+      0.56,
+      0.38,
+      0.88
+    ],
+    "body": [
+      0.18,
+      0.36,
+      0.82,
+      0.96
+    ]
+  }
+}

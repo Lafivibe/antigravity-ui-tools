@@ -1,0 +1,50 @@
+MIT License (for original scripts, presets, and standalone code in this repository)
+
+Copyright (c) 2026 Lafivibe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+COMPONENT-SPECIFIC LICENSES (SEE NOTICE FOR FULL ATTRIBUTION)
+================================================================================
+
+This monorepo aggregates independent components under their respective licenses:
+
+1. Original tools scripts, presets, and standalone plugins
+   (`scripts/`, `presets/`, `plugins/gemini-catgirl-pet/` code,
+    `boot-animation/gemini-motion-webgl/` code):
+   Licensed under the MIT License above.
+
+2. `plugins/obsidian-prism/` (code):
+   Derived from RMvdesi/obsidian-prism and licensed under GNU GPL-3.0
+   (see `plugins/obsidian-prism/LICENSE` and `plugins/obsidian-prism/NOTICE`).
+   No additional restrictions are imposed on the GPL-3.0 code.
+
+3. `boot-animation/ai-boot-animations/` (code):
+   Derived from wynneceles/ai-boot-animations and licensed under GNU GPL-3.0
+   (see `boot-animation/ai-boot-animations/LICENSE`).
+   No additional restrictions are imposed on the GPL-3.0 code.
+   Upstream video media is NOT redistributed in this repository; users fetch
+   unmodified Release archives directly from upstream under CC BY-NC-ND 4.0.
+
+4. Separable custom fan-art sprite assets
+   (`plugins/gemini-catgirl-pet/assets/sprites*`,
+    `plugins/obsidian-prism/assets/custom-mascots/`,
+    `plugins/obsidian-prism/assets/effort-runners/`):
+   Independent, user-replaceable data files (not linked code). See `NOTICE`.

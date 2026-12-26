@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gemGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BE8FF"/>
+      <stop offset="52%" stop-color="#B9B4FF"/>
+      <stop offset="100%" stop-color="#FF8AD8"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(-24 32 32)" stroke="url(#gemGrad)" stroke-opacity="0.58" stroke-width="1.8"/>
+  <path d="M32 6C33.4 20.6 43.4 30.6 58 32C43.4 33.4 33.4 43.4 32 58C30.6 43.4 20.6 33.4 6 32C20.6 30.6 30.6 20.6 32 6Z" fill="url(#gemGrad)" fill-opacity="0.92"/>
+  <circle cx="50.5" cy="17.5" r="2.3" fill="#E8FAFF"/>
+</svg>

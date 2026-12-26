@@ -1,0 +1,90 @@
+/* 修复 Antigravity 2.38.0 下侧边栏「插件 / Powertools / 进行中」被横向挤压在同一行的问题
+ * 仅作用于直接包含 a[href="/customizations"] 与 Powertools 挂载点的父容器；
+ * 待 agy-powertools 上游适配 2.38.0 后，可在 Powertools -> 设置 -> 常规 -> 自定义 CSS 中一键关闭。
+ */
+:has(> a[href="/customizations"] ~ [data-agy-powertools-root="management"]) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  height: auto !important;
+  row-gap: 2px !important;
+}
+
+:has(> a[href="/customizations"] ~ [data-agy-powertools-root="management"]) > a[href="/customizations"] {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+}
+
+:has(> a[href="/customizations"] ~ [data-agy-powertools-root="management"]) > [data-agy-powertools-root="management"],
+:has(> a[href="/customizations"] ~ [data-agy-powertools-root="management"]) > [data-agy-powertools-root="sidebar-running-group"] {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 永久隐藏 Powertools 状态提醒浮卡与图标圆点（绕过 localStorage 随随机端口失效的 Bug） */
+[data-testid="agy-quick-alert-callout"],
+[data-testid="agy-quick-trigger-badge"] {
+  display: none !important;
+}
+
+
+/* 浅色模式下将 Powertools 的 Ultra / Ultra 5x / Ultra 20x 徽章改为冰晶柔光胶囊风（方案 A · 冰晶柔光胶囊 + 方案 C 四芒星），适配 Crystal 浅蓝壁纸界面 */
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan^="ultra"],
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan="ultra5"],
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan="ultra20"] {
+  color: #1D4ED8 !important;
+  background: linear-gradient(120deg, rgba(226, 239, 255, 0.94) 0%, rgba(235, 238, 255, 0.92) 55%, rgba(222, 244, 255, 0.94) 100%) !important;
+  border: 1px solid rgba(59, 130, 246, 0.30) !important;
+  border-radius: 9999px !important;
+  gap: 3px !important;
+  padding: 0 7px !important;
+  line-height: 17px !important;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(37, 99, 235, 0.08) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan^="ultra"]::before,
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan="ultra5"]::before,
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan="ultra20"]::before {
+  content: "✦";
+  font-size: 8.5px;
+  line-height: 1;
+  color: #2563EB;
+}
+
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-trigger:hover .pt-acct-plan-mini[data-plan^="ultra"],
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-pop-item:hover .pt-acct-plan-mini[data-plan^="ultra"] {
+  border-color: rgba(59, 130, 246, 0.44) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 2px 6px rgba(37, 99, 235, 0.14) !important;
+}
+
+/* 同步美化 Powertools 设置/额度页中的 Google AI Ultra 大徽章与图标 */
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-plan-badge[data-plan^="ultra"],
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-plan-badge[data-plan="ultra5"],
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-plan-badge[data-plan="ultra20"] {
+  color: #1D4ED8 !important;
+  background: linear-gradient(120deg, rgba(226, 239, 255, 0.94) 0%, rgba(235, 238, 255, 0.92) 55%, rgba(222, 244, 255, 0.94) 100%) !important;
+  border: 1px solid rgba(59, 130, 246, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 2px 10px rgba(37, 99, 235, 0.10) !important;
+}
+
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-plan-badge[data-plan^="ultra"] .pt-plan-symbol,
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-plan-badge[data-plan="ultra20"] .pt-plan-symbol {
+  color: #2563EB !important;
+}
+
+/* 同步无头像时的默认 Ultra 字母头像占位，避免暗黑金圈突兀 */
+html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-avatar[data-plan^="ultra"] {
+  color: #1D4ED8 !important;
+  background: linear-gradient(135deg, #E2EFFF 0%, #EBEEFF 100%) !important;
+  border-color: rgba(59, 130, 246, 0.32) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.dark):not([data-ag-cs-theme="dark"]) .pt-acct-plan-mini[data-plan^="ultra"] {
+    transition: none !important;
+  }
+}
