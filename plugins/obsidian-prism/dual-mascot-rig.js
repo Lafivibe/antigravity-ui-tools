@@ -2403,10 +2403,81 @@
     const isRightClusterLayout = () => isCustomSpriteIntended() && isPreConversationContext() && !isLargeCustomCrowd();
     let lastHomeRoofLift = 0;
     let lastHomeRoofBottom = '';
+    let lastRoofLiftCss = '';
+    let roofObservedParent = null;
+    let roofMo = null;
+    let roofRo = null;
+    let roofRaf = 0;
+    const COMPOSER_HEADER_SEL =
+      '[data-agy-powertools-root="composer-git"],[data-agy-powertools-root="composer-ext-workers"],.agy-composer-git-root,.agy-composer-ext-root,[data-testid="new-chat-header"],[data-testid="new-conversation-header"],[data-testid="composer-context-bar"],[data-testid="composer-environment-bar"],[data-testid="workspace-selector-trigger"],[data-testid="worktree-selector-trigger"],[data-testid="branch-selector-trigger"]';
+    const NATIVE_COMPOSER_HEADER_TID_RE =
+      /^(?:new-chat-header|new-conversation-header|composer-context-bar|composer-environment-bar|workspace-selector-trigger|worktree-selector-trigger|branch-selector-trigger)$/;
+    const isRoofSiblingHidden = (el) => {
+      if (!el || el.hidden === true || el.getAttribute?.('aria-hidden') === 'true' || el.style?.display === 'none') {
+        return true;
+      }
+      if (win && isFn(win.getComputedStyle)) {
+        try {
+          const cs = win.getComputedStyle(el);
+          if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'absolute' || cs.position === 'fixed')) {
+            return true;
+          }
+        } catch {}
+      }
+      return false;
+    };
+    const findVisiblePrecedingComposerHeader = (anchor) => {
+      if (!anchor) return null;
+      let topmost = null;
+      let sib = anchor.previousElementSibling || null;
+      for (let step = 0; sib && step < 4; step++, sib = sib.previousElementSibling || null) {
+        const ptRoot = String(sib.getAttribute?.('data-agy-powertools-root') || sib.dataset?.agyPowertoolsRoot || '');
+        if (ptRoot === 'quota-halo') continue;
+        let matched = ptRoot === 'composer-git' || ptRoot === 'composer-ext-workers';
+        if (!matched) {
+          const cls = String(sib.className || '');
+          if (/(?:^|\s)agy-composer-(?:git|ext)-root(?:\s|$)/.test(cls)) matched = true;
+        }
+        if (!matched) {
+          const tid = String(sib.getAttribute?.('data-testid') || '');
+          if (NATIVE_COMPOSER_HEADER_TID_RE.test(tid)) matched = true;
+        }
+        if (matched) {
+          if (!isRoofSiblingHidden(sib)) topmost = sib;
+          continue;
+        }
+        if (isFn(sib.querySelectorAll)) {
+          try {
+            const subs = sib.querySelectorAll(COMPOSER_HEADER_SEL);
+            if (subs && subs.length > 0 && !isRoofSiblingHidden(sib)) {
+              for (let j = 0; j < subs.length; j++) {
+                const sub = subs[j];
+                if (!sub || sub.closest?.('[data-agy-powertools-root="quota-halo"]')) continue;
+                if (!isRoofSiblingHidden(sub)) {
+                  topmost = sib;
+                  break;
+                }
+              }
+            }
+          } catch {}
+        }
+      }
+      return topmost;
+    };
+    const clearRoofLiftCss = () => {
+      if (!lastRoofLiftCss) return;
+      lastRoofLiftCss = '';
+      const rootStyle = doc?.documentElement?.style;
+      if (rootStyle && isFn(rootStyle.removeProperty)) {
+        try { rootStyle.removeProperty('--ag-cs-roof-lift'); } catch {}
+      }
+    };
     const measureHomeRoofLift = () => {
-      if (!isPreConversationContext() || !isLargeCustomCrowd()) return 0;
       const anchor = hostEl?.parentNode;
       if (!anchor || anchor.getAttribute?.('data-ag-cs-crab-anchor') === 'queued') return 0;
+      const isHomeCrowd = isPreConversationContext() && isLargeCustomCrowd();
+      const extHeader = findVisiblePrecedingComposerHeader(anchor);
+      if (!isHomeCrowd && !extHeader) return 0;
       let lift = 0;
       try {
         const aRect = isFn(anchor.getBoundingClientRect) ? anchor.getBoundingClientRect() : null;
@@ -2414,25 +2485,99 @@
           let cur = anchor.parentNode;
           for (let d = 0; d < 4 && cur && cur !== doc?.body; d++, cur = cur.parentNode) {
             if (cur.className && /(?:^|\s)agy-home(?:\s|$)/.test(String(cur.className))) break;
+            if (cur.getAttribute?.('data-testid') === 'conversation-view') break;
             const eRect = isFn(cur.getBoundingClientRect) ? cur.getBoundingClientRect() : null;
             if (eRect && isFin(eRect.top) && isFin(eRect.width) && abs(eRect.width - aRect.width) <= 36) {
               const diff = round(aRect.top - eRect.top);
-              if (diff >= 18 && diff <= 76 && diff > lift) lift = diff;
+              if (diff >= 18 && diff <= 96 && diff > lift) lift = diff;
             }
             if (cur.getAttribute?.('data-testid') === 'agent-input-box') break;
           }
-          if (lift === 0 && anchor.previousElementSibling && isFn(anchor.previousElementSibling.getBoundingClientRect)) {
-            const prevR = anchor.previousElementSibling.getBoundingClientRect();
-            if (prevR && prevR.height >= 18 && prevR.height <= 76) {
-              const diff = round(aRect.top - prevR.top);
-              if (diff >= 18 && diff <= 76) lift = diff;
+          if (extHeader && isFn(extHeader.getBoundingClientRect)) {
+            const hRect = extHeader.getBoundingClientRect();
+            if (hRect && isFin(hRect.height) && hRect.height >= 16) {
+              if (isFin(hRect.top)) {
+                const hDiff = round(aRect.top - hRect.top);
+                if (hDiff > 0) {
+                  const fallbackH = hDiff >= 16 ? min(96, hDiff) : round(min(96, hRect.height));
+                  if (fallbackH > lift) lift = fallbackH;
+                }
+              } else {
+                const fallbackH = round(min(96, hRect.height));
+                if (fallbackH > lift) lift = fallbackH;
+              }
+            }
+          }
+          if (lift === 0 && isHomeCrowd && anchor.previousElementSibling && isFn(anchor.previousElementSibling.getBoundingClientRect)) {
+            const prevSib = anchor.previousElementSibling;
+            const prevPtRoot = String(prevSib.getAttribute?.('data-agy-powertools-root') || prevSib.dataset?.agyPowertoolsRoot || '');
+            if (prevPtRoot !== 'quota-halo' && !isRoofSiblingHidden(prevSib)) {
+              const prevR = prevSib.getBoundingClientRect();
+              if (prevR && prevR.height >= 18 && prevR.height <= 76) {
+                const diff = round(aRect.top - prevR.top);
+                if (diff >= 18 && diff <= 76) lift = diff;
+              }
             }
           }
         }
       } catch {}
-      return lift > 0 ? lift : 40;
+      if (lift > 0) return lift;
+      return isHomeCrowd ? 40 : 0;
+    };
+    const disconnectRoofObservers = () => {
+      if (roofMo) {
+        try { roofMo.disconnect(); } catch {}
+        roofMo = null;
+      }
+      if (roofRo) {
+        try { roofRo.disconnect(); } catch {}
+        roofRo = null;
+      }
+      roofObservedParent = null;
+    };
+    const scheduleRoofSync = () => {
+      if (disposed || isHostDetached()) return;
+      if (roofRaf) return;
+      const run = () => {
+        roofRaf = 0;
+        if (disposed || isHostDetached()) return;
+        syncHomeRoofLift();
+      };
+      if (win && isFn(win.requestAnimationFrame)) roofRaf = win.requestAnimationFrame(run);
+      else run();
+    };
+    const syncRoofParentObservers = () => {
+      const curParent = hostEl?.parentNode?.parentNode || null;
+      if (curParent === roofObservedParent) return;
+      disconnectRoofObservers();
+      if (!curParent || curParent.nodeType !== 1 || curParent === doc?.body) return;
+      roofObservedParent = curParent;
+      const MO = (win && isFn(win.MutationObserver)) ? win.MutationObserver : (typeof MutationObserver === 'function' ? MutationObserver : null);
+      if (MO) {
+        try {
+          roofMo = new MO(() => { scheduleRoofSync(); });
+          roofMo.observe(curParent, { childList: true, subtree: false });
+        } catch {
+          roofMo = null;
+        }
+      }
+      const RO = (win && isFn(win.ResizeObserver)) ? win.ResizeObserver : (typeof ResizeObserver === 'function' ? ResizeObserver : null);
+      if (RO) {
+        try {
+          roofRo = new RO(() => { scheduleRoofSync(); });
+          roofRo.observe(curParent);
+        } catch {
+          roofRo = null;
+        }
+      }
     };
     const syncHomeRoofLift = () => {
+      if (disposed || isHostDetached()) {
+        disconnectRoofObservers();
+        clearRoofLiftCss();
+        return 0;
+      }
+      syncRoofParentObservers();
       const lift = measureHomeRoofLift();
       const nextBottom = lift > 0 ? `calc(100% + ${lift + 6}px)` : '';
       lastHomeRoofLift = lift;
@@ -2440,8 +2585,25 @@
         lastHomeRoofBottom = nextBottom;
         hostEl.style.bottom = nextBottom;
       }
+      const nextCss = lift > 0 ? `${lift}px` : '';
+      if (nextCss !== lastRoofLiftCss) {
+        lastRoofLiftCss = nextCss;
+        const rootStyle = doc?.documentElement?.style;
+        if (rootStyle) {
+          if (nextCss && isFn(rootStyle.setProperty)) rootStyle.setProperty('--ag-cs-roof-lift', nextCss);
+          else if (!nextCss && isFn(rootStyle.removeProperty)) rootStyle.removeProperty('--ag-cs-roof-lift');
+        }
+      }
       return lift;
     };
+    cleanups.push(() => {
+      disconnectRoofObservers();
+      if (roofRaf && win && isFn(win.cancelAnimationFrame)) {
+        try { win.cancelAnimationFrame(roofRaf); } catch {}
+      }
+      roofRaf = 0;
+      clearRoofLiftCss();
+    });
     const rightClusterMetrics = (w = readStageWidth()) => {
       const rightReserve = popoverRightWidth > 0 ? min(w - 150, popoverRightWidth + 16) : 0;
       const maxX = max(96, w - 14 - rightReserve);
@@ -5635,7 +5797,14 @@
         lastRightCluster = nextRightCluster;
 
         const cur = [popoverRightWidth, camp, streaming, streamTier, hasError, yieldMode, leapOffsetY, miniPileEnabled, quadEnabled, orchestrator, reducedMotion, mascotSpec, lastRightCluster, lastPreConv];
-        if (cur.every((v, i) => v === prev[i])) return;
+        if (cur.every((v, i) => v === prev[i])) {
+          const curRoofParent = hostEl?.parentNode?.parentNode || null;
+          if (curRoofParent !== roofObservedParent || (!roofMo && !roofRo)) {
+            syncHomeRoofLift();
+          }
+          return;
+        }
+        syncHomeRoofLift();
 
         if (mascotSpec !== prev[11] || quadEnabled !== prev[8]) {
           const domChanged = syncRosterActors();

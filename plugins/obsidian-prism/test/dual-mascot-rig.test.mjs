@@ -3521,3 +3521,257 @@ test('custom 10-chibi AI-girl lineup distributes evenly across composer, adapts 
     stage.dispose();
   }
 });
+
+test('active conversation lifts mascot stage above agy-powertools composer-git header and clears on unmount/queued/dispose', () => {
+  const makeCtx = () => ({
+    imageSmoothingEnabled: true,
+    imageSmoothingQuality: 'high',
+    fillStyle: '',
+    setTransform() {},
+    clearRect() {},
+    fillRect() {},
+    save() {},
+    restore() {},
+    translate() {},
+    scale() {},
+    rotate() {},
+    beginPath() {},
+    rect() {},
+    clip() {},
+    drawImage() {},
+  });
+  const makeStyle = () => {
+    const vars = new Map();
+    return {
+      bottom: '',
+      display: '',
+      setProperty(k, v) { vars.set(String(k), String(v)); },
+      removeProperty(k) { vars.delete(String(k)); },
+      getPropertyValue(k) { return vars.get(String(k)) || ''; },
+    };
+  };
+  const makeMockEl = (tag, docRef, opts = {}) => {
+    const attrs = new Map();
+    const children = [];
+    const el = {
+      nodeType: 1,
+      tagName: String(tag).toUpperCase(),
+      ownerDocument: docRef,
+      clientWidth: opts.width ?? 728,
+      width: 96,
+      height: 84,
+      className: opts.className || '',
+      dataset: opts.dataset ? { ...opts.dataset } : {},
+      style: makeStyle(),
+      children,
+      parentNode: null,
+      isConnected: true,
+      get firstChild() { return children[0] || null; },
+      get previousElementSibling() {
+        if (!el.parentNode) return null;
+        const i = el.parentNode.children.indexOf(el);
+        return i > 0 ? el.parentNode.children[i - 1] : null;
+      },
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.get(k) ?? null; },
+      removeAttribute(k) { attrs.delete(k); },
+      appendChild(ch) {
+        if (ch.parentNode && ch.parentNode !== el) {
+          const i = ch.parentNode.children.indexOf(ch);
+          if (i >= 0) ch.parentNode.children.splice(i, 1);
+        }
+        ch.parentNode = el;
+        children.push(ch);
+        return ch;
+      },
+      insertBefore(ch, ref) {
+        if (ch.parentNode && ch.parentNode !== el) {
+          const i = ch.parentNode.children.indexOf(ch);
+          if (i >= 0) ch.parentNode.children.splice(i, 1);
+        }
+        ch.parentNode = el;
+        const idx = ref ? children.indexOf(ref) : -1;
+        if (idx >= 0) children.splice(idx, 0, ch);
+        else children.push(ch);
+        return ch;
+      },
+      removeChild(ch) {
+        const i = children.indexOf(ch);
+        if (i >= 0) children.splice(i, 1);
+        ch.parentNode = null;
+        return ch;
+      },
+      remove() {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      },
+      closest(sel) {
+        let cur = el;
+        while (cur) {
+          if (sel === '.agy-home' && String(cur.className).split(/\s+/).includes('agy-home')) return cur;
+          if (sel === '[data-testid="conversation-view"]' && cur.getAttribute('data-testid') === 'conversation-view') return cur;
+          cur = cur.parentNode;
+        }
+        return null;
+      },
+      getBoundingClientRect() {
+        const top = opts.top ?? 0;
+        const h = opts.height ?? 84;
+        return { left: 0, top, right: el.clientWidth, bottom: top + h, width: el.clientWidth, height: h };
+      },
+      getContext() { return makeCtx(); },
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    if (opts.attrs) {
+      for (const [k, v] of Object.entries(opts.attrs)) attrs.set(k, String(v));
+    }
+    return el;
+  };
+
+  const doc = {
+    hidden: false,
+    body: null,
+    documentElement: null,
+    defaultView: null,
+    createElement(tag) { return makeMockEl(tag, doc); },
+    querySelector() { return null; },
+    addEventListener() {},
+    removeEventListener() {},
+  };
+  const htmlEl = makeMockEl('html', doc);
+  doc.documentElement = htmlEl;
+  doc.body = makeMockEl('body', doc);
+  const win = {
+    devicePixelRatio: 1,
+    matchMedia: () => ({ matches: false }),
+    addEventListener() {},
+    removeEventListener() {},
+  };
+  doc.defaultView = win;
+
+  const convRoot = makeMockEl('div', doc, { attrs: { 'data-testid': 'conversation-view' }, top: 0, height: 700 });
+  const outerShell = makeMockEl('div', doc, { className: 'composer-outer-shell', width: 728, top: 464, height: 136 });
+  const convCard = makeMockEl('div', doc, { className: 'surface-composer-card', width: 728, top: 500, height: 100 });
+  outerShell.appendChild(convCard);
+  convRoot.appendChild(outerShell);
+
+  const stageHost = makeMockEl('div', doc, { className: 'ag-cs-crab ag-cs-dual-stage', width: 728 });
+  convCard.appendChild(stageHost);
+
+  const stage = rig.mountDualMascotStage(stageHost, { camp: 'gemini', mascot: 'crab' });
+  try {
+    // 1) No composer-git header yet: lift is 0
+    assert.equal(stage.getLayoutSnapshot().homeRoofLift, 0);
+    assert.equal(stageHost.style.bottom, '');
+    assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '');
+
+    // 2) quota-halo sibling must NOT trigger roof lift
+    const quotaHalo = makeMockEl('div', doc, {
+      width: 728,
+      top: 464,
+      height: 136,
+      attrs: { 'data-agy-powertools-root': 'quota-halo' },
+      dataset: { agyPowertoolsRoot: 'quota-halo' },
+    });
+    outerShell.insertBefore(quotaHalo, convCard);
+    stage.setState({});
+    assert.equal(stage.getLayoutSnapshot().homeRoofLift, 0);
+    assert.equal(stageHost.style.bottom, '');
+    quotaHalo.remove();
+
+    // 3) Async mount of agy-powertools composer-git lifts mascots onto outer shell roof (36px -> calc(100% + 42px))
+    const gitBar = makeMockEl('div', doc, {
+      className: 'agy-composer-git-root',
+      width: 728,
+      top: 468,
+      height: 32,
+      attrs: { 'data-agy-powertools-root': 'composer-git' },
+      dataset: { agyPowertoolsRoot: 'composer-git' },
+    });
+    outerShell.insertBefore(gitBar, convCard);
+    stage.setState({});
+    assert.equal(stage.getLayoutSnapshot().homeRoofLift, 36);
+    assert.equal(stageHost.style.bottom, 'calc(100% + 42px)');
+    assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '36px');
+
+    // 4) Queued card anchor must NOT apply outer roof lift
+    convCard.setAttribute('data-ag-cs-crab-anchor', 'queued');
+    stage.setState({});
+    assert.equal(stage.getLayoutSnapshot().homeRoofLift, 0);
+    assert.equal(stageHost.style.bottom, '');
+    assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '');
+
+    // 5) Restore composer anchor -> lifts again; unmount gitBar -> resets cleanly
+    convCard.setAttribute('data-ag-cs-crab-anchor', 'composer');
+    stage.setState({});
+    assert.equal(stage.getLayoutSnapshot().homeRoofLift, 36);
+    assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '36px');
+
+    gitBar.remove();
+    stage.setState({});
+    assert.equal(stage.getLayoutSnapshot().homeRoofLift, 0);
+    assert.equal(stageHost.style.bottom, '');
+    assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '');
+
+    // Re-mount before dispose to verify dispose() clears --ag-cs-roof-lift
+    outerShell.insertBefore(gitBar, convCard);
+    stage.setState({});
+    assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '36px');
+  } finally {
+    stage.dispose();
+  }
+  assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '');
+
+  // 6) Verify MutationObserver + ResizeObserver + rAF async hydration, nested querySelectorAll, negative-offset guard, and clean disconnect
+  let moCb = null;
+  let roCb = null;
+  let moDisconnected = false;
+  let roDisconnected = false;
+  const rafQueue = [];
+  win.requestAnimationFrame = (fn) => { rafQueue.push(fn); return rafQueue.length; };
+  win.cancelAnimationFrame = () => {};
+  win.MutationObserver = class {
+    constructor(cb) { moCb = cb; }
+    observe() {}
+    disconnect() { moDisconnected = true; }
+  };
+  win.ResizeObserver = class {
+    constructor(cb) { roCb = cb; }
+    observe() {}
+    disconnect() { roDisconnected = true; }
+  };
+
+  const convCard2 = makeMockEl('div', doc, { className: 'surface-composer-card', width: 728, top: 500, height: 100 });
+  const wrapperParent = makeMockEl('div', doc, { className: 'plain-wrap', width: 900, top: 0, height: 700 });
+  wrapperParent.appendChild(convCard2);
+  convRoot.appendChild(wrapperParent);
+  const stageHost2 = makeMockEl('div', doc, { className: 'ag-cs-crab ag-cs-dual-stage', width: 728 });
+  convCard2.appendChild(stageHost2);
+
+  const stage2 = rig.mountDualMascotStage(stageHost2, { camp: 'gemini', mascot: 'crab' });
+  try {
+    assert.ok(typeof moCb === 'function' && typeof roCb === 'function', 'expected MO & RO attached to anchor.parentNode');
+
+    // Wrapper containing hidden composer-git + visible composer-ext-workers must still match via querySelectorAll
+    const hiddenGit = makeMockEl('div', doc, { attrs: { 'data-agy-powertools-root': 'composer-git' } });
+    hiddenGit.style.display = 'none';
+    const visExt = makeMockEl('div', doc, { attrs: { 'data-agy-powertools-root': 'composer-ext-workers' } });
+    const wrapSib = makeMockEl('div', doc, { width: 728, top: 468, height: 32 });
+    wrapSib.querySelectorAll = () => [hiddenGit, visExt];
+    wrapperParent.insertBefore(wrapSib, convCard2);
+    moCb();
+    while (rafQueue.length) rafQueue.shift()();
+    assert.equal(stage2.getLayoutSnapshot().homeRoofLift, 32);
+
+    // Negative offset (sibling visually below anchor, e.g. column-reverse) must NOT lift
+    wrapSib.getBoundingClientRect = () => ({ left: 0, top: 610, right: 728, bottom: 642, width: 728, height: 32 });
+    roCb();
+    while (rafQueue.length) rafQueue.shift()();
+    assert.equal(stage2.getLayoutSnapshot().homeRoofLift, 0);
+  } finally {
+    stage2.dispose();
+  }
+  assert.equal(moDisconnected, true, 'MutationObserver must disconnect on dispose()');
+  assert.equal(roDisconnected, true, 'ResizeObserver must disconnect on dispose()');
+  assert.equal(htmlEl.style.getPropertyValue('--ag-cs-roof-lift'), '');
+});

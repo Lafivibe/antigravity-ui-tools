@@ -5,7 +5,7 @@ Copyright (C) 2026 RMvdesi (https://github.com/RMvdesi/obsidian-prism)
 0. DOWNSTREAM MODIFICATION NOTICE (GPL-3.0 §5(a) & §7(c))
 ================================================================================
 
-Modified by Lafivibe (2026-11-24 through 2026-12-26) as a downstream derivative
+Modified by Lafivibe (2026-11-24 through 2026-12-27) as a downstream derivative
 for personal Antigravity UI customization (not an official RMvdesi release):
   - Summary of code changes:
     * 2026-11-24 ~ 2026-12-04: Extended `dual-mascot-rig.js`, `sidecars/daemon/main.mjs`,
@@ -19,6 +19,10 @@ for personal Antigravity UI customization (not an official RMvdesi release):
       support in `conv-aura.js`.
     * 2026-12-26: Added Monorepo subdirectory (`plugins/obsidian-prism`) git
       resolution and hot-reload sync support in `sidecars/daemon/main.mjs`.
+    * 2026-12-27: Extended outer-roof mascot lift in `dual-mascot-rig.js` and
+      viewport bottom clearance in `style.css` to clear `agy-powertools`
+      `composer-git` / `composer-ext-workers` and native composer headers in
+      active conversations.
   - License of all modified and added program code: GNU GPL-3.0-only (no
     additional restrictions imposed on any code).
   - Separable optional artwork data (`assets/custom-mascots/`,
